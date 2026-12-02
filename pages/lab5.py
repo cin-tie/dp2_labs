@@ -10,7 +10,7 @@ from sklearn.metrics import (accuracy_score, classification_report, confusion_ma
                              precision_score, recall_score, roc_auc_score, roc_curve)
 from sklearn.model_selection import train_test_split
 
-from utils.notebook import render_notebook
+from utils.notebook import render_notebook, render_fig
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LAB4_DIR = BASE_DIR / "labs" / "lab4"
@@ -284,12 +284,12 @@ def render_part4():
     left, right = st.columns(2)
     with left:
         fig = plot_metric_bars(table, groups, metric)
-        st.pyplot(fig)
+        render_fig(fig)
         plt.close(fig)
     with right:
         if key == "smoking" and any(r["roc"] is not None for r in results.values()):
             fig = plot_roc(results, groups)
-            st.pyplot(fig)
+            render_fig(fig)
             plt.close(fig)
         else:
             st.info("ROC-кривая строится для бинарной задачи (Smoking). "
@@ -310,7 +310,7 @@ def render_part4():
         with cols[i % 3]:
             st.markdown(f"**{label}**")
             fig = plot_confusion(res["cm"], key, normalize)
-            st.pyplot(fig)
+            render_fig(fig)
             plt.close(fig)
 
     ref = get_reference(key)

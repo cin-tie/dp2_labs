@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
 from pathlib import Path
-from utils.notebook import render_notebook
+from utils.notebook import render_notebook, render_fig
 
 st.title("Лабораторная работа №3")
 st.markdown("### Линейная регрессия: парная и множественная")
@@ -86,7 +86,7 @@ def salary_simulator() -> None:
     ax.set_ylabel("Зарплата")
     ax.grid(True)
     ax.legend()
-    st.pyplot(fig)
+    render_fig(fig)
     plt.close(fig)
 
     show_metrics(bundle["metrics"])
@@ -151,7 +151,7 @@ def car_simulator() -> None:
     ax.legend()
     if len(features) > 1:
         ax.set_title("Остальные признаки зафиксированы на выбранных значениях")
-    st.pyplot(fig)
+    render_fig(fig)
     plt.close(fig)
 
     show_metrics(bundle["metrics"])
@@ -175,3 +175,4 @@ else:
         salary_simulator()
     with tab_cars:
         car_simulator()
+

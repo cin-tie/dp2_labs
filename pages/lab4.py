@@ -19,7 +19,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
-from utils.notebook import render_notebook
+from utils.notebook import render_notebook, render_fig
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LAB4_DIR = BASE_DIR / "labs" / "lab4"
@@ -416,7 +416,7 @@ def render_part4():
     with left:
         st.markdown("**Матрица неточностей (test)**")
         fig = plot_confusion(result["cm"], classes, key, normalize)
-        st.pyplot(fig)
+        render_fig(fig)
         plt.close(fig)
     with right:
         st.markdown("**Классификационный отчёт (test)**")
