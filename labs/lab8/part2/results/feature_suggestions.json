@@ -1,0 +1,50 @@
+{
+    "suggestions": [
+        {
+            "name": "Среднее качество",
+            "source_columns": [
+                "ProductQuality",
+                "ServiceQuality"
+            ],
+            "description": "Среднее значение качества продукта и обслуживания",
+            "formula": "(ProductQuality + ServiceQuality) / 2",
+            "business_value": "Позволяет оценить общее качество обслуживания и продукта",
+            "implementation": "df['Среднее качество'] = (df['ProductQuality'] + df['ServiceQuality']) / 2",
+            "difficulty": "Низкая"
+        },
+        {
+            "name": "Разница в качестве",
+            "source_columns": [
+                "ProductQuality",
+                "ServiceQuality"
+            ],
+            "description": "Разница между оценками качества продукта и обслуживания",
+            "formula": "ProductQuality - ServiceQuality",
+            "business_value": "Помогает выявить дисбаланс в качестве продукта и обслуживания",
+            "implementation": "df['Разница в качестве'] = df['ProductQuality'] - df['ServiceQuality']",
+            "difficulty": "Низкая"
+        },
+        {
+            "name": "Доходная группа",
+            "source_columns": [
+                "Income"
+            ],
+            "description": "Группировка клиентов по уровню дохода",
+            "formula": "pd.cut(Income, bins=[0, 50000, 100000, float('inf')], labels=['Низкий', 'Средний', 'Высокий'])",
+            "business_value": "Позволяет анализировать поведение клиентов в разных доходных группах",
+            "implementation": "df['Доходная группа'] = pd.cut(df['Income'], bins=[0, 50000, 100000, float('inf')], labels=['Низкий', 'Средний', 'Высокий'])",
+            "difficulty": "Средняя"
+        },
+        {
+            "name": "Возрастная группа",
+            "source_columns": [
+                "Age"
+            ],
+            "description": "Группировка клиентов по возрасту",
+            "formula": "pd.cut(Age, bins=[0, 25, 45, 65, float('inf')], labels=['Молодой', 'Взрослый', 'Средний возраст', 'Пожилой'])",
+            "business_value": "Помогает анализировать поведение клиентов в разных возрастных группах",
+            "implementation": "df['Возрастная группа'] = pd.cut(df['Age'], bins=[0, 25, 45, 65, float('inf')], labels=['Молодой', 'Взрослый', 'Средний возраст', 'Пожилой'])",
+            "difficulty": "Средняя"
+        }
+    ]
+}

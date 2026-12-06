@@ -1,0 +1,17 @@
+{
+    "hypothesis_name": "Влияние качества товара на удовлетворенность клиентов",
+    "x": "ProductQuality",
+    "y": "SatisfactionScore",
+    "h0": "Качество товара не влияет на удовлетворенность клиентов.",
+    "h1": "Качество товара положительно влияет на удовлетворенность клиентов.",
+    "test": "Pearson correlation",
+    "alternative": "greater",
+    "sample_size": 38444,
+    "correlation_coefficient": 0.54769,
+    "p_value": 0.0,
+    "significance_level": 0.05,
+    "correlation_direction": "положительная",
+    "statistically_significant": true,
+    "hypothesis_confirmed": true,
+    "conclusion": "Альтернативная гипотеза получила статистическую поддержку."
+}

@@ -1,0 +1,7 @@
+,Age,Income,ProductQuality,ServiceQuality,PurchaseFrequency,SatisfactionScore
+Age,1.0,-0.168,-0.01,-0.026,0.179,0.234
+Income,-0.168,1.0,0.056,-0.017,-0.024,0.269
+ProductQuality,-0.01,0.056,1.0,-0.175,0.151,0.48
+ServiceQuality,-0.026,-0.017,-0.175,1.0,-0.055,0.448
+PurchaseFrequency,0.179,-0.024,0.151,-0.055,1.0,0.235
+SatisfactionScore,0.234,0.269,0.48,0.448,0.235,1.0

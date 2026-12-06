@@ -1,0 +1,61 @@
+{
+    "dataset_information": {
+        "name": "Customer Feedback and Satisfaction",
+        "rows": 38444,
+        "columns": 11
+    },
+    "overall_metrics": {
+        "total_customers": 38444,
+        "total_columns": 11,
+        "average_satisfaction": 85.28,
+        "median_satisfaction": 91.27,
+        "average_product_quality": 5.49,
+        "average_service_quality": 5.49
+    },
+    "average_satisfaction_by_country": {
+        "Canada": 85.41,
+        "USA": 85.38,
+        "France": 85.26,
+        "Germany": 85.26,
+        "UK": 85.06
+    },
+    "average_satisfaction_by_loyalty_level": {
+        "Bronze": 85.41,
+        "Silver": 85.28,
+        "Gold": 85.14
+    },
+    "average_satisfaction_by_feedback_score": {
+        "Low": 85.49,
+        "Medium": 85.2,
+        "High": 85.15
+    },
+    "top_3_customer_segments_by_count": {
+        "Gold": 12912,
+        "Bronze": 12804,
+        "Silver": 12728
+    },
+    "top_3_countries_by_customer_count": {
+        "USA": 7762,
+        "France": 7707,
+        "Canada": 7693
+    },
+    "missing_values_by_column": {
+        "CustomerID": 0,
+        "Age": 0,
+        "Gender": 0,
+        "Country": 0,
+        "Income": 0,
+        "ProductQuality": 0,
+        "ServiceQuality": 0,
+        "PurchaseFrequency": 0,
+        "FeedbackScore": 0,
+        "LoyaltyLevel": 0,
+        "SatisfactionScore": 0
+    },
+    "total_missing_values": 0,
+    "data_limitations": [
+        "The dataset does not contain product names.",
+        "The dataset does not contain sales quantities.",
+        "Therefore, top-selling products cannot be calculated."
+    ]
+}

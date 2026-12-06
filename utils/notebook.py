@@ -100,6 +100,15 @@ def _render_markdown_cell(source: str, cell: dict, notebook_dir: Path) -> None:
         streamlit.markdown(remaining_text)
 
 
+def _normalize_output_data(raw: str | list | dict) -> str:
+    """Объединяет список строк вывода в одну строку."""
+    if isinstance(raw, list):
+        return "".join(str(item) for item in raw)
+    if isinstance(raw, dict):
+        return str(raw)
+    return str(raw) if raw is not None else ""
+
+
 def render_notebook(path: str | Path) -> None:
     path = Path(path)
 
@@ -116,10 +125,7 @@ def render_notebook(path: str | Path) -> None:
 
     for cell in notebook.get("cells", []):
         cell_type = cell.get("cell_type", "")
-        source = cell.get("source", "")
-
-        if isinstance(source, list):
-            source = "".join(source)
+        source = _normalize_output_data(cell.get("source", ""))
 
         if cell_type == "markdown":
             _render_markdown_cell(source, cell, path.parent)
@@ -132,23 +138,20 @@ def render_notebook(path: str | Path) -> None:
                 output_type = output.get("output_type", "")
 
                 if output_type == "stream":
-                    text = output.get("text", "")
-                    if isinstance(text, list):
-                        text = "".join(text)
+                    text = _normalize_output_data(output.get("text", ""))
                     if text.strip():
                         with streamlit.container(border=True):
                             streamlit.text(text)
 
                 elif output_type == "error":
-                    traceback = output.get("traceback", [])
-                    if isinstance(traceback, list):
-                        traceback = "\n".join(traceback)
+                    traceback = "\n".join(output.get("traceback", []))
                     with streamlit.container(border=True):
                         streamlit.error(traceback)
 
                 elif output_type in ("execute_result", "display_data"):
                     data = output.get("data", {})
 
+                    # 1. Растровые изображения
                     image_rendered = False
                     for mime in ("image/png", "image/jpeg", "image/gif", "image/webp"):
                         if mime in data:
@@ -159,22 +162,41 @@ def render_notebook(path: str | Path) -> None:
                     if image_rendered:
                         continue
 
+                    # 2. Векторные изображения (SVG)
                     if "image/svg+xml" in data:
-                        svg = data["image/svg+xml"]
-                        if isinstance(svg, list):
-                            svg = "".join(svg)
+                        svg = _normalize_output_data(data["image/svg+xml"])
                         streamlit.html(svg)
+                        continue
 
-                    elif "text/html" in data:
-                        html = data["text/html"]
-                        if isinstance(html, list):
-                            html = "".join(html)
-                        streamlit.html(html)
+                    # 3. Markdown (любой ключ с markdown: text/markdown, text/x-markdown и др.)
+                    md_keys = [k for k in data if "markdown" in k.lower()]
+                    md_rendered = False
+                    for mk in md_keys:
+                        markdown = _normalize_output_data(data[mk])
+                        if markdown.strip():
+                            with streamlit.container(border=True):
+                                _render_markdown_cell(markdown, cell, path.parent)
+                            md_rendered = True
+                            break
 
-                    elif "text/plain" in data:
-                        text = data["text/plain"]
-                        if isinstance(text, list):
-                            text = "".join(text)
-                        if text.strip():
+                    if md_rendered:
+                        continue
+
+                    # 4. HTML (таблицы pandas, IPython.display.HTML и т.д.)
+                    if "text/html" in data:
+                        html = _normalize_output_data(data["text/html"])
+                        if html.strip():
+                            streamlit.html(html)
+                            continue
+
+                    # 5. Обычный текст (fallback)
+                    if "text/plain" in data:
+                        text = _normalize_output_data(data["text/plain"])
+                        if text.strip() == "<IPython.core.display.Markdown object>":
+                            # Выводим диагностику всех полей output, чтобы увидеть, где лежит текст
+                            streamlit.warning(
+                                f"Найден объект Markdown без text/markdown. Ключи output: {dict(output)}"
+                            )
+                        elif text.strip():
                             with streamlit.container(border=True):
                                 streamlit.text(text)
